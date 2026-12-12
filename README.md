@@ -2,7 +2,7 @@
 
 [Download the offline player and cartridge](https://github.com/ImperishableNEET/fs32-dos/releases/latest) · [Field Station 32](https://github.com/ImperishableNEET/field-station-32)
 
-Open **FS32-FreeDOS.html** locally, or mount **FS32-FreeDOS.fc32** in a stock Field Station 32. At the `A:\>` prompt, type **EVERYBIT** and press Enter.
+Open **FS32-FreeDOS.html** locally, or mount **FS32-FreeDOS.fc32** in a stock Field Station 32. At the `A:\>` prompt, run `FSFETCH` for the ASCII system summary or `EVERYBIT` to play.
 
 ![FSFETCH drawing the Field Station 32 in the FreeDOS command line](screenshots/fsfetch.png)
 
@@ -47,7 +47,7 @@ cartridges a year before the hardware shipped.
 
 ### Playing Everybit
 
-Everybit is the game bundled with this edition of FreeDOS. It puts the fictional 1996 Absolute 64 tabletop console on your DOS screen. Its eight bytes of game state drive an 8 by 8 red LED display. Start with the glider in Life, or press **T** and serve against the CPU in Tennis.
+Start with the glider in Life or press **T** to play Tennis against the CPU. The short command `A64` also launches EVERYBIT.
 
 | Key | Action |
 | --- | --- |
@@ -59,11 +59,9 @@ Everybit is the game bundled with this edition of FreeDOS. It puts the fictional
 | H | Read the 1996 campaign and launch catalog |
 | Q or Esc | Return to DOS |
 
-`EVERYBIT.COM` runs from the floppy. The short command `A64` starts the same game through `A64.BAT`.
-
 ## Using the DOS disk
 
-The first screen restores a FreeCOM prompt produced by booting the included FAT12 floppy. **Cold boot** restarts the machine from its current floppy and retains disk edits. Run `FSFETCH` for an ASCII drawing of the N32 dev kit and the DOS, CPU, floppy, and station specifications. Try `VER`, `DIR`, or `ECHO HELLO > NOTE.TXT` followed by `TYPE NOTE.TXT`. **Export floppy** saves the current disk image, including changes. Reloading starts with the distribution disk.
+The first screen restores a FreeCOM prompt produced by booting the included FAT12 floppy. **Cold boot** restarts the machine from its current floppy and retains disk edits. Try `VER`, `DIR`, or `ECHO HELLO > NOTE.TXT` followed by `TYPE NOTE.TXT`. **Export floppy** saves the current disk image, including changes. Reloading starts with the distribution disk.
 
 The original FreeDOS 1.3 packages supply the 8086 FAT12/FAT16 KERNL86N.SYS as KERNEL.SYS and FreeCOM 0.85a as COMMAND.COM. No XMS driver is loaded. Both execute under 8086tiny, compiled into native FS32 machine instructions. A linked RV32IM image is an intermediate input to the ahead-of-time translator. All 8086 instruction evaluation, FAT traversal, command parsing, application execution and BIOS code run within the stock FieldCPU scheduler's 100,000 instructions per 60 Hz blank. FreeDOS, FreeCOM and EVERYBIT.COM execute as 8086 binaries on the same interpreter. The SDK transfers disk byte ranges, delivers keyboard bytes, maintains RTC and timer input, and presents ANSI console output and color text RAM. SDL and PC graphics/audio modes are outside this text-mode cartridge.
 

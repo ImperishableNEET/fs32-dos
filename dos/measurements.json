@@ -1,0 +1,9 @@
+{
+  "boot": 14431,
+  "ver": 385,
+  "dir": 3027,
+  "echo VERIFIED>PROBE.TXT": 1009,
+  "type PROBE.TXT": 765,
+  "reads": 222,
+  "writes": 5
+}

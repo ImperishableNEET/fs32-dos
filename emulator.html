@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Field Station 32</title><meta name="fs32-manual-mount">
+<style>
+html,body{width:100%;height:100%;margin:0;background:#080b10;color:#e5d7b9}
+#station,#cartridge-screen{position:absolute;inset:0;width:100%;height:100%;border:0}
+#boot-screen{position:absolute;inset:0;margin:auto;width:min(100vw,133.333vh);height:auto;image-rendering:pixelated}
+#fault{position:relative;max-width:45em;margin:6vh auto;padding:1em;background:#231f18;font:18px Georgia,serif;white-space:pre-wrap}
+#mount{position:relative;max-width:33em;margin:12vh auto;padding:1.5em;background:#151d20;border-block:2px solid #827963;font:1rem/1.5 monospace}
+#mount h1{margin:0;font:italic bold 2em Georgia,serif}#mount a{color:#f5d789}#mount output{display:block}
+#mount .catalog{margin:1.25rem 0 0}
+#mount .catalog h2{margin:0 0 .35rem;color:#e5d7b9;font:bold 1.1rem Georgia,serif}
+#mount .catalog ul{list-style:none;margin:0;padding:0}
+#mount .catalog li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.15rem .85rem;padding:.45rem 0;border-top:1px solid #394546}
+#mount .catalog li span{display:flex;flex-wrap:wrap;gap:.15rem .85rem}
+#mount .catalog a:focus-visible{outline:2px solid #f5d789;outline-offset:3px}
+@media(max-width:40rem){#mount{margin:1.5rem auto;padding:1rem}}
+[hidden]{display:none!important}
+</style></head><body><main id="station"><canvas id="boot-screen" width="320" height="240" aria-label="Field Station 32 boot display"></canvas><section id="mount" hidden>
+<h1>Field Station 32</h1><p>Development kit for the fictional mid-1990s <strong>N32</strong> video game console. The N stands for nothing in particular.</p><p>Choose a local .fc32 file. Cartridge downloads are listed below.</p>
+<label>Local cartridge <input type="file" accept=".fc32"></label><output role="status"></output>
+<div class="catalog" aria-labelledby="cart-library-heading">
+<h2 id="cart-library-heading">Cartridges</h2>
+<ul>
+<li><strong><a href="https://github.com/ImperishableNEET/theseus-field-copy">Theseus Field Copy</a></strong><span><a href="https://imperishableneet.github.io/theseus-field-copy/">Play online</a><a href="https://github.com/ImperishableNEET/theseus-field-copy/releases/latest/download/theseus.fc32">Cartridge</a></span></li>
+<li><strong><a href="https://github.com/ImperishableNEET/fs32-doom">Doom</a></strong><span><a href="https://imperishableneet.github.io/fs32-doom/">Play online</a><a href="https://github.com/ImperishableNEET/fs32-doom/releases/latest/download/iwad.fc32">Cartridge</a></span></li>
+<li><strong><a href="https://github.com/ImperishableNEET/fs32-another-world">Another World</a></strong><span><a href="https://github.com/ImperishableNEET/fs32-another-world/releases/latest/download/motion-study.fc32">Motion study cartridge</a></span></li>
+<li><strong><a href="https://github.com/ImperishableNEET/fs32-unix">Research Unix V6</a></strong><span><a href="https://imperishableneet.github.io/field-station-32/unix-v6/">Play online</a><a href="https://github.com/ImperishableNEET/fs32-unix/releases/latest/download/FS32-Unix-V6.html">Offline player</a><a href="https://github.com/ImperishableNEET/fs32-unix/releases/latest/download/FS32-Unix-V6.fc32">Cartridge</a></span></li>
+<li><strong><a href="https://github.com/ImperishableNEET/fs32-bad-apple">Bad Apple / Video Player</a></strong><span><a href="https://github.com/ImperishableNEET/fs32-bad-apple/releases/latest/download/FS32-Calibration.fc32">1-bit calibration cartridge</a><a href="https://github.com/ImperishableNEET/fs32-bad-apple#calibration-downloads">More modes</a></span></li>
+<li><strong><a href="https://github.com/ImperishableNEET/fs32-bad-apple#color-showcase--grand-prismatic-spring">Grand Prismatic Spring</a></strong><span><a href="https://imperishableneet.github.io/field-station-32/color-showcase/">Play online</a><a href="https://github.com/ImperishableNEET/fs32-bad-apple/releases/latest/download/FS32-Grand-Prismatic-Spring.html">Offline player</a><a href="https://github.com/ImperishableNEET/fs32-bad-apple/releases/latest/download/FS32-Grand-Prismatic-Spring.fc32">Cartridge</a></span></li>
+</ul>
+</div>
+<div class="catalog" aria-labelledby="other-ports-heading">
+<h2 id="other-ports-heading">Other ports</h2>
+<ul>
+<li><strong><a href="https://github.com/ImperishableNEET/fs32-quake">Quake</a></strong><span><a href="https://github.com/ImperishableNEET/fs32-quake/releases/latest/download/FS32-Quake.html">Offline player</a><a href="https://github.com/ImperishableNEET/fs32-quake/releases/latest/download/FS32-Quake-Shareware-Windows.zip">Windows shareware launcher</a></span></li>
+<li><strong><a href="https://github.com/ImperishableNEET/fs32-openttd">OpenTTD</a></strong><span><a href="https://github.com/ImperishableNEET/fs32-openttd#readme">Setup</a><a href="https://github.com/ImperishableNEET/fs32-openttd/releases/latest/download/FS32-OpenTTD-integration.zip">Integration download</a></span></li>
+</ul>
+</div>
+</section><pre id="fault" role="alert" hidden></pre></main>
+<script src="machine/cpu.js"></script><script src="machine/devices.js"></script><script src="machine/kernels.js"></script><script src="machine/raster.js"></script><script src="machine/relief-plane.js"></script><script src="machine/geometry-unit.js"></script><script src="machine/field-video.js"></script><script src="machine/field-overlays.js"></script><script src="machine/save.js"></script><script src="field-keyboard.js"></script><script src="machine/pcm.js"></script><script src="machine/audio-panel.js"></script><script src="machine/station.js"></script>
+</body></html>

@@ -27,13 +27,14 @@ for(let p=0;p<cpu.ram.length;p+=4096) {
 fs.writeFileSync(path.join(dir,'prompt.json'),JSON.stringify(snap));
 console.log('Boot',boot,'frames',media.reads,'disk reads');
 const measured={boot};
-for(const cmd of ['ver','dir','echo VERIFIED>PROBE.TXT','type PROBE.TXT']){
+for(const cmd of ['fsfetch','ver','dir','echo VERIFIED>PROBE.TXT','type PROBE.TXT']){
   media.output='';
   let sent=media.input(cmd+'\r');
   if(sent!==cmd.length+1)throw Error('Keyboard capacity');
   measured[cmd]=advance(()=>media.output.includes('A:\\>\x1b[?25h'),30000);
   console.log(cmd,measured[cmd],JSON.stringify(media.output.replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'').slice(-850)));
   if(cmd==='type PROBE.TXT'&&!media.output.includes('VERIFIED'))throw Error('TYPE did not read the expected text');
+  if(cmd==='fsfetch'&&(!media.output.includes('N32 development kit')||!media.output.includes('1.44 MB FAT12 floppy')))throw Error('Missing FSFETCH banner');
   if(cmd==='ver'&&!media.output.toLowerCase().includes('freecom version'))throw Error('Missing version');
 }
 if(!media.writes || media.disk.indexOf(Buffer.from('VERIFIED\r\n'))<0)throw Error('Missing write to disk');

@@ -9,8 +9,8 @@ def media():
         files={'KERNEL.SYS':kernel.read('BIN/KERNL86N.SYS'),'COMMAND.COM':shell.read('BIN/COMMAND.COM'),
             'FDCONFIG.SYS':b'!LASTDRIVE=A\r\n!SHELL=A:\\COMMAND.COM A:\\ /E:512 /P=A:\\AUTOEXEC.BAT\r\n',
             'AUTOEXEC.BAT':b'@ECHO OFF\r\nPROMPT $P$G\r\nECHO Field Station 32 DOS disk ready.\r\nECHO Type EVERYBIT to play Absolute 64 Life and Tennis.\r\n',
-            'README.TXT':b'Field Station 32 FreeDOS disk\r\n\r\nEVERYBIT is the bundled Absolute 64 game. Type EVERYBIT or A64 to play.\r\nEnter steps Life. T selects CPU Tennis. Space serves. H shows the history.\r\nPress Q to return to DOS.\r\n\r\nTry VER, DIR, or ECHO HELLO > NOTE.TXT followed by TYPE NOTE.TXT.\r\n'}
-    for name in ("EVERYBIT.COM", "A64.BAT"):
+            'README.TXT':b'Field Station 32 FreeDOS disk\r\n\r\nEVERYBIT is the bundled Absolute 64 game. Type EVERYBIT or A64 to play.\r\nEnter steps Life. T selects CPU Tennis. Space serves. H shows the history.\r\nPress Q to return to DOS.\r\n\r\nTry FSFETCH, VER, DIR, or ECHO HELLO > NOTE.TXT followed by TYPE NOTE.TXT.\r\n'}
+    for name in ("EVERYBIT.COM", "A64.BAT", "FSFETCH.COM"):
         files[name]=(P/name).read_bytes()
     disk=bytearray(1474560);disk[:512]=(P/'boot.bin').read_bytes()
     disk[3:11]=b'FS32DOS '

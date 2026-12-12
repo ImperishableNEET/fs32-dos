@@ -12,7 +12,7 @@ def archive(files):
 with tarfile.open(P/'xterm-xterm-5.5.0.tgz') as tar:
     xt={k:tar.extractfile('package/'+name).read() for k,name in [('xterm.js','lib/xterm.js'),('xterm.css','css/xterm.css'),('xterm-LICENSE','LICENSE')]}
 assets={name:(P/name).read_bytes() for name in ['index.html','terminal.html','devices.js','console.js','prompt.json','field.img','map.json']}
-src={f'dos/{name}':(P/name).read_bytes() for name in ['README.md','compile.py','translate.py','fast.c','layout.ld','disk.py','build.py','test.cjs','test_a64.cjs','test_browser.py','kernel.zip','freecom.zip','xterm-xterm-5.5.0.tgz','EVERYBIT.COM','A64.BAT','everybit.asm','index.html','console.js','terminal.html','devices.js','measurements.json']}
+src={f'dos/{name}':(P/name).read_bytes() for name in ['README.md','compile.py','translate.py','fast.c','layout.ld','disk.py','build.py','test.cjs','test_a64.cjs','test_browser.py','kernel.zip','freecom.zip','xterm-xterm-5.5.0.tgz','EVERYBIT.COM','A64.BAT','everybit.asm','FSFETCH.COM','fsfetch.asm','index.html','console.js','terminal.html','devices.js','measurements.json']}
 src['LICENSE']=(ROOT/'LICENSE').read_bytes()
 for name in ['8086tiny.c','bios_source/bios.asm','license.txt']:
     src['guest/'+name]=(ROOT/'guest'/name).read_bytes()

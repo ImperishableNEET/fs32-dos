@@ -57,7 +57,7 @@ Everybit is the game bundled with this edition of FreeDOS. It puts the fictional
 
 ## Using the DOS disk
 
-The first screen restores a FreeCOM prompt produced by booting the included FAT12 floppy. **Cold boot** restarts the machine from its current floppy and retains disk edits. Try `VER`, `DIR`, or `ECHO HELLO > NOTE.TXT` followed by `TYPE NOTE.TXT`. **Export floppy** saves the current disk image, including changes. Reloading starts with the distribution disk.
+The first screen restores a FreeCOM prompt produced by booting the included FAT12 floppy. **Cold boot** restarts the machine from its current floppy and retains disk edits. Run `FSFETCH` for an ASCII drawing of the N32 dev kit and the DOS, CPU, floppy, and station specifications. Try `VER`, `DIR`, or `ECHO HELLO > NOTE.TXT` followed by `TYPE NOTE.TXT`. **Export floppy** saves the current disk image, including changes. Reloading starts with the distribution disk.
 
 The original FreeDOS 1.3 packages supply the 8086 FAT12/FAT16 KERNL86N.SYS as KERNEL.SYS and FreeCOM 0.85a as COMMAND.COM. No XMS driver is loaded. Both execute under 8086tiny, compiled into native FS32 machine instructions. A linked RV32IM image is an intermediate input to the ahead-of-time translator. All 8086 instruction evaluation, FAT traversal, command parsing, application execution and BIOS code run within the stock FieldCPU scheduler's 100,000 instructions per 60 Hz blank. FreeDOS, FreeCOM and EVERYBIT.COM execute as 8086 binaries on the same interpreter. The SDK transfers disk byte ranges, delivers keyboard bytes, maintains RTC and timer input, and presents ANSI console output and color text RAM. SDL and PC graphics/audio modes are outside this text-mode cartridge.
 
@@ -71,7 +71,7 @@ Use Python 3, Node, NASM and Zig 0.13.0. The archive uses the same layout as thi
 
 2. Run `python compile.py`, then `python translate.py`.
 
-3. Run `nasm -f bin -o EVERYBIT.COM everybit.asm`, then `python disk.py`.
+3. Run `nasm -f bin -o EVERYBIT.COM everybit.asm`, and `nasm -f bin -o FSFETCH.COM fsfetch.asm`, then `python disk.py`.
 
 4. Run `node test.cjs` to cold-boot, generate prompt.json and measure end-to-end commands at the stock CPU cap.
 

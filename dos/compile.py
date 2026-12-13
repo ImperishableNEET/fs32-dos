@@ -1,6 +1,10 @@
+import argparse
 from pathlib import Path
 import os, subprocess
 P=Path(__file__).resolve().parent
+parser = argparse.ArgumentParser()
+parser.add_argument("--source-only", action="store_true")
+args = parser.parse_args()
 s=(P.parent/'guest/8086tiny.c').read_text()
 s=s[:s.index('#include')] + s[s.index('// Emulator system constants'):]
 s='#define NO_GRAPHICS\n'+s
@@ -69,7 +73,8 @@ s=s.replace('// Poll timer/keyboard', 'fs32_tick: \n\t\t// Poll timer/keyboard')
 # Eliminate magic multiply-highs generated for arithmetic by powers of ten etc via -Oz.
 (P/'pc.c').write_text(s)
 zig=os.environ.get('ZIG','zig')
-subprocess.run([zig,'cc','-target','riscv32-freestanding','-mcpu=generic_rv32+m-c','-O2','-g','-fno-jump-tables','-fno-builtin','-ffreestanding','-fno-strict-aliasing','-fwrapv','-fsigned-char','-nostdlib','-mno-relax','-Wl,-T,layout.ld','pc.c','-o','pc.elf'],cwd=P,check=True)
+if not args.source_only:
+    subprocess.run([zig,'cc','-target','riscv32-freestanding','-mcpu=generic_rv32+m-c','-O2','-g','-fno-jump-tables','-fno-builtin','-ffreestanding','-fno-strict-aliasing','-fwrapv','-fsigned-char','-nostdlib','-mno-relax','-Wl,-T,layout.ld','pc.c','-o','pc.elf'],cwd=P,check=True)
 
 
 

@@ -1,5 +1,7 @@
 # FreeDOS for Field Station 32
 
+[Production N32 build and controls](n32/README.md)
+
 Unofficial build. FreeDOS is a trademark of Jim Hall; this distribution adds EVERYBIT and other Field Station tools and is not affiliated with or endorsed by the FreeDOS Project.
 
 [Download the offline player and cartridge](https://github.com/ImperishableNEET/fs32-dos/releases/latest) · [Field Station 32](https://github.com/ImperishableNEET/field-station-32)

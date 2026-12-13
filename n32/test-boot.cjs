@@ -92,6 +92,21 @@ if (!process.env.N32_BOOT_ONLY) {
     command('ECHO VERIFIED>PROBE.TXT', /A:\\>/);
     command('TYPE PROBE.TXT', /\r?\nVERIFIED\r?\n/);
   }
+
+  if (process.env.N32_EVERYBIT_TEST) {
+    const board = () => Buffer.concat(Array.from({length: 64}, (_, y) =>
+      Buffer.from(scanout.subarray((48 + y) * 320 + 128, (48 + y) * 320 + 192))));
+    type('EVERYBIT');
+    tap('Enter');
+    until(() => board().includes(12), 1600, 'Expected red Life LEDs from EVERYBIT');
+    const first = board();
+    tap('Enter');
+    until(() => !board().equals(first), 60, 'Expected one Life generation');
+    const offset = tty.length;
+    type('Q');
+    until(() => prompt.test(tty.slice(offset)), 1600, 'Expected DOS prompt after leaving EVERYBIT');
+  }
+
 }
 
 assert.equal(machine.overruns, 0);
